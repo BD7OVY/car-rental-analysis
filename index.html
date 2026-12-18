@@ -583,6 +583,7 @@
                     <tr>
                         <th>紧急度</th>
                         <th>计划取车日期</th>
+                        <th>取还车时间</th>
                         <th>城市</th>
                         <th>平台</th>
                         <th>车型</th>
@@ -1650,11 +1651,14 @@
         list.forEach(o => {
             const u = urgency(o);
             const dateStr = o.planned_pickup || '—';
+            const rentTime = (o.planned_pickup || o.planned_return)
+                ? `${o.planned_pickup || '—'} → ${o.planned_return || '—'}` : '—';
             const model = o.model || '—';
             const plate = o.plate || '—';
             html += `<tr class="${u.cls}-row">
                 <td><span class="urg-badge ${u.cls}">${u.label}</span></td>
                 <td>${dateStr}</td>
+                <td>${rentTime}</td>
                 <td><strong>${o.city}</strong></td>
                 <td><span class="tag ${tagClass[o.platform]}">${o.platform}</span></td>
                 <td>${model}</td>
@@ -1663,7 +1667,7 @@
                 <td><span class="tag tag-pickup">待取车</span></td>
             </tr>`;
         });
-        document.getElementById('pendingPickupBody').innerHTML = html || '<tr><td colspan="8" style="text-align:center;color:#9ca3af;padding:20px">🎉 当前筛选下没有待取车订单</td></tr>';
+        document.getElementById('pendingPickupBody').innerHTML = html || '<tr><td colspan="9" style="text-align:center;color:#9ca3af;padding:20px">🎉 当前筛选下没有待取车订单</td></tr>';
     }
 
     function updateDashboard() {
